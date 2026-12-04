@@ -1,0 +1,3 @@
+// Tarjan SCC decomposition in O(V+E).
+function scc(g){let t=0;const idx=new Map(),low=new Map(),st=[],on=new Set(),out=[];function dfs(v){idx.set(v,t);low.set(v,t++);st.push(v);on.add(v);for(const w of g.get(v)||[]){if(!idx.has(w)){dfs(w);low.set(v,Math.min(low.get(v),low.get(w)));}else if(on.has(w))low.set(v,Math.min(low.get(v),idx.get(w)));}if(low.get(v)===idx.get(v)){const c=[];let w;do{w=st.pop();on.delete(w);c.push(w);}while(w!==v);out.push(c.sort());}}for(const v of g.keys())if(!idx.has(v))dfs(v);return out;}
+const g=new Map([["a",["b"]],["b",["a","c"]],["c",["d"]],["d",["c"]]]);if(scc(g).map(x=>x.join("")).sort().join("|")!=="ab|cd")throw Error("SCC");console.log("SCC OK");
