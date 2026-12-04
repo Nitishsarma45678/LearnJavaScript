@@ -1,0 +1,3 @@
+// TTL + LRU memoization with injected clock and custom key serializer.
+function memoize(fn,{ttl=1000,capacity=50,now=Date.now,keyOf=a=>JSON.stringify(a)}={}){const m=new Map();return function(...a){const k=keyOf(a),t=now();if(m.has(k)){const e=m.get(k);if(e.until>t){m.delete(k);m.set(k,e);return e.value;}m.delete(k);}const value=fn.apply(this,a);m.set(k,{value,until:t+ttl});if(m.size>capacity)m.delete(m.keys().next().value);return value;};}
+let t=0,n=0;const f=memoize(x=>{n++;return x*x},{ttl:5,capacity:2,now:()=>t});f(2);f(2);f(3);f(4);f(2);if(n!==4)throw Error("LRU");t=9;f(2);if(n!==5)throw Error("TTL");console.log("memoizer OK");
