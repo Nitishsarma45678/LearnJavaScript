@@ -1,0 +1,3 @@
+// Recursive JSON-like deep diff with deterministic path reporting.
+function deepDiff(a,b,path="$",out=[]){if(Object.is(a,b))return out;const obj=x=>x!==null&&typeof x==="object";if(!obj(a)||!obj(b)||Array.isArray(a)!==Array.isArray(b)){out.push({path,before:a,after:b});return out;}for(const k of [...new Set([...Object.keys(a),...Object.keys(b)])].sort()){const p=Array.isArray(a)?path+"["+k+"]":path+"."+k;if(!(k in a)||!(k in b))out.push({path:p,before:a[k],after:b[k]});else deepDiff(a[k],b[k],p,out);}return out;}
+const d=deepDiff({a:{x:1},list:[1]},{a:{x:2},list:[1,3]});if(d.length!==2)throw Error("diff");console.log(d);
