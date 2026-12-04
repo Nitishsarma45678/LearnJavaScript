@@ -1,0 +1,3 @@
+// O(1) LRU cache with per-entry expiration using Map recency order.
+class LRU{constructor(cap,clock=Date.now){if(cap<1)throw Error("capacity");this.cap=cap;this.clock=clock;this.map=new Map();}get(k){const e=this.map.get(k);if(!e)return undefined;if(e.until<=this.clock()){this.map.delete(k);return undefined;}this.map.delete(k);this.map.set(k,e);return e.value;}set(k,value,ttl=Infinity){this.map.delete(k);this.map.set(k,{value,until:this.clock()+ttl});while(this.map.size>this.cap)this.map.delete(this.map.keys().next().value);}}
+let t=0,c=new LRU(2,()=>t);c.set("a",1,5);c.set("b",2);c.get("a");c.set("c",3);if(c.get("b")!==undefined||c.get("a")!==1)throw Error("LRU");t=6;if(c.get("a")!==undefined)throw Error("TTL");console.log("LRU TTL OK");
