@@ -1,0 +1,3 @@
+// Group rows, then stable-sort each group using ordered comparator functions.
+function groupSort(rows,keyOf,comparators){const m=new Map();rows.forEach((row,i)=>{const k=keyOf(row);if(!m.has(k))m.set(k,[]);m.get(k).push({row,i});});for(const [k,a] of m)m.set(k,a.sort((x,y)=>{for(const c of comparators){const n=c(x.row,y.row);if(n)return n;}return x.i-y.i;}).map(x=>x.row));return m;}
+const a=[{g:"x",v:2,id:1},{g:"x",v:1,id:2},{g:"x",v:2,id:3}];if(groupSort(a,x=>x.g,[(a,b)=>a.v-b.v]).get("x").map(x=>x.id).join()!=="2,1,3")throw Error("stable group sort");console.log("group sort OK");
