@@ -1,0 +1,3 @@
+// Minimum window substring that covers the target character multiset.
+function minWindow(s,t){if(!t)return"";const need=new Map();for(const c of t)need.set(c,(need.get(c)||0)+1);let missing=t.length,left=0,best=[0,Infinity];for(let right=0;right<s.length;right++){const c=s[right];if(need.has(c)){if(need.get(c)>0)missing--;need.set(c,need.get(c)-1);}while(!missing){if(right-left<best[1]-best[0])best=[left,right+1];const x=s[left++];if(need.has(x)){need.set(x,need.get(x)+1);if(need.get(x)>0)missing++;}}}return best[1]===Infinity?"":s.slice(...best);}
+if(minWindow("ADOBECODEBANC","ABC")!=="BANC"||minWindow("aaab","aab")!=="aab")throw Error("window");console.log("minimum window OK");
