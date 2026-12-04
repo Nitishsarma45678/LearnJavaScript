@@ -1,0 +1,3 @@
+// Priority-scheduled async pool; results retain original input order.
+async function runPool(tasks,limit){if(!Number.isInteger(limit)||limit<1)throw RangeError("limit");const q=tasks.map((x,i)=>({...x,i})).sort((a,b)=>b.priority-a.priority||a.i-b.i),out=Array(tasks.length);let cursor=0;await Promise.all(Array.from({length:Math.min(limit,q.length)},async()=>{while(cursor<q.length){const x=q[cursor++];try{out[x.i]={status:"fulfilled",value:await x.run()};}catch(reason){out[x.i]={status:"rejected",reason};}}}));return out;}
+(async()=>{const r=await runPool([{priority:1,run:async()=>10},{priority:9,run:async()=>20}],1);if(r[0].value!==10||r[1].value!==20)throw Error("order");console.log("pool OK");})();
