@@ -1,0 +1,3 @@
+// Async generator that fetches pages sequentially, retries failures and supports cancellation.
+async function* paginate(fetchPage,{retries=2,signal}={}){let cursor=null;while(true){if(signal?.aborted)throw signal.reason||Error("Aborted");let page;for(let attempt=0;;attempt++){try{page=await fetchPage(cursor,{signal});break;}catch(e){if(attempt===retries)throw e;}}for(const item of page.items)yield item;if(page.next==null)return;cursor=page.next;}}
+(async()=>{const data={null:{items:[1,2],next:"p2"},p2:{items:[3],next:null}},out=[];for await(const x of paginate(async c=>data[c]))out.push(x);if(out.join()!=="1,2,3")throw Error("pagination");console.log("pagination OK");})();
