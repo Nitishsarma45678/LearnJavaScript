@@ -1,0 +1,3 @@
+// 2D Fenwick tree supporting point additions and inclusive rectangle sums.
+class Fenwick2D{constructor(n,m){this.n=n;this.m=m;this.bit=Array.from({length:n+1},()=>Array(m+1).fill(0));}add(x,y,v){for(let i=x;i<=this.n;i+=i&-i)for(let j=y;j<=this.m;j+=j&-j)this.bit[i][j]+=v;}prefix(x,y){let s=0;for(let i=x;i;i-=i&-i)for(let j=y;j;j-=j&-j)s+=this.bit[i][j];return s;}range(x1,y1,x2,y2){return this.prefix(x2,y2)-this.prefix(x1-1,y2)-this.prefix(x2,y1-1)+this.prefix(x1-1,y1-1);}}
+const f=new Fenwick2D(3,3);f.add(1,1,4);f.add(2,2,7);f.add(3,3,2);if(f.range(1,1,2,2)!==11||f.range(2,2,3,3)!==9)throw Error("Fenwick2D");console.log("2D Fenwick OK");
