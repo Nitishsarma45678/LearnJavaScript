@@ -1,0 +1,3 @@
+// Retry transient operations and open a circuit after repeated failures.
+function resilient(fn,{retries=2,threshold=3,cooldown=100,wait=async()=>{},now=Date.now}={}){let failures=0,opened=0,state="closed";return async(...args)=>{if(state==="open"){if(now()-opened<cooldown)throw Error("CircuitOpen");state="half-open";}for(let i=0;;i++){try{const v=await fn(...args);failures=0;state="closed";return v;}catch(e){if(++failures>=threshold){state="open";opened=now();}if(i>=retries||state==="open")throw e;await wait(2**i);}}};}
+let calls=0;const call=resilient(async()=>{if(++calls<3)throw Error("temporary");return "ok";},{retries:3,wait:async()=>{}});call().then(v=>{if(v!=="ok"||calls!==3)throw Error("retry");console.log("resilience OK");});
