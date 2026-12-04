@@ -1,0 +1,3 @@
+// Maximum-profit non-overlapping interval scheduling with reconstruction.
+function schedule(jobs){const a=jobs.map((x,i)=>({...x,i})).sort((x,y)=>x.end-y.end);const ends=a.map(x=>x.end),dp=Array(a.length+1).fill(0),take=[];for(let i=0;i<a.length;i++){let l=0,h=i;while(l<h){const m=(l+h+1)>>1;if(ends[m-1]<=a[i].start)l=m;else h=m-1;}take[i]=l;dp[i+1]=Math.max(dp[i],a[i].profit+dp[l]);}const chosen=[];for(let i=a.length;i>0;)if(a[i-1].profit+dp[take[i-1]]>dp[i-1]){chosen.push(a[i-1]);i=take[i-1];}else i--;return{profit:dp[a.length],jobs:chosen.reverse()};}
+const r=schedule([{start:1,end:3,profit:5},{start:2,end:5,profit:6},{start:4,end:6,profit:5},{start:6,end:7,profit:4}]);if(r.profit!==14)throw Error("schedule");console.log(r);
