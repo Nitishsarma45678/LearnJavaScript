@@ -1,0 +1,3 @@
+// Sweep line for maximum overlap of half-open intervals and earliest maximizing time.
+function maxOverlap(intervals){const events=[];for(const[s,e]of intervals){if(e<s)throw Error("invalid interval");events.push([s,1],[e,-1]);}events.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);let active=0,max=0,time=null;for(const[t,d]of events){active+=d;if(active>max){max=active;time=t;}}return{count:max,time};}
+const r=maxOverlap([[1,5],[2,6],[3,4],[5,8]]);if(r.count!==3||r.time!==3)throw Error("overlap");console.log(r);
