@@ -1,0 +1,3 @@
+// Async map with concurrency limit and stable output order.
+async function mapLimit(items,limit,fn){if(!Number.isInteger(limit)||limit<1)throw RangeError();const out=Array(items.length);let next=0,failed=false;async function worker(){while(!failed){const i=next++;if(i>=items.length)return;try{out[i]=await fn(items[i],i)}catch(e){failed=true;throw e}}}await Promise.all(Array.from({length:Math.min(limit,items.length)},worker));return out}
+(async()=>{console.assert((await mapLimit([3,1,2],2,async x=>x*10)).join()==="30,10,20");let active=0,peak=0;await mapLimit([1,2,3],2,async x=>{peak=Math.max(peak,++active);await Promise.resolve();active--;return x});console.assert(peak<=2);console.log("mapLimit passed")})();
