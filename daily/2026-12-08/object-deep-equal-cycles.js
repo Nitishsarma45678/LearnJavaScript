@@ -1,0 +1,3 @@
+// Deep equality for arrays/objects, Date and RegExp; handles cyclic references.
+function deepEqual(a,b,seen=new WeakMap()){if(Object.is(a,b))return true;if(!a||!b||typeof a!=="object"||typeof b!=="object"||Object.getPrototypeOf(a)!==Object.getPrototypeOf(b))return false;if(a instanceof Date)return a.getTime()===b.getTime();if(a instanceof RegExp)return a.source===b.source&&a.flags===b.flags;if(seen.has(a))return seen.get(a)===b;seen.set(a,b);const k=Reflect.ownKeys(a);return k.length===Reflect.ownKeys(b)&&k.every(x=>Object.hasOwn(b,x)&&deepEqual(a[x],b[x],seen))}
+const x={v:[1]};x.self=x;const y={v:[1]};y.self=y;console.assert(deepEqual(x,y));console.assert(!deepEqual({a:1},{a:2}));console.log("deepEqual passed");
