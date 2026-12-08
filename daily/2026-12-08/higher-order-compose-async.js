@@ -1,0 +1,3 @@
+// Compose async unary functions right-to-left; preserve rejection semantics.
+const composeAsync=(...fns)=>{if(!fns.every(f=>typeof f==="function"))throw TypeError("functions required");return x=>fns.reduceRight((p,f)=>p.then(f),Promise.resolve(x));};
+(async()=>{const add=async x=>x+2, twice=async x=>x*2, text=async x=>String(x);console.assert(await composeAsync(text,twice,add)(3)==="10");let failed=false;try{await composeAsync(()=>{throw Error("x")})(1)}catch{failed=true}console.assert(failed);console.log("composeAsync passed")})();
