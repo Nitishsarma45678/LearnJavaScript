@@ -1,0 +1,3 @@
+// Maximum subarray sum with half-open range; supports all-negative arrays.
+function maxSubarray(a){if(!a.length)throw RangeError();let s=a[0],b=s,l=0,bl=0,br=1;for(let i=1;i<a.length;i++){if(a[i]>s+a[i]){s=a[i];l=i}else s+=a[i];if(s>b){b=s;bl=l;br=i+1}}return{sum:b,start:bl,end:br,values:a.slice(bl,br)}}
+const r=maxSubarray([-2,1,-3,4,-1,2,1,-5,4]);console.assert(r.sum===6&&r.start===3&&r.end===7);console.assert(maxSubarray([-3,-1]).sum===-1);console.log("Kadane passed");
